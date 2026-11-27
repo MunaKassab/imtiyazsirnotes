@@ -1,0 +1,16 @@
+.env
+node_modules/
+vendor/
+*.backup
+uploads/
+*.bak
+*.log
+*.phar
+*.sql
+backup_before_*/
+*-backup*
+*.before-*
+test-*.php
+test-*.js
+save-test.js
+storage/backups/
