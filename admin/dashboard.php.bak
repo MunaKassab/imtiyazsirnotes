@@ -1,0 +1,46 @@
+<?php
+require_once __DIR__ . '/../backend/auth.php';
+require_admin();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;font-family:Arial;color:#20304a}
+header{background:#0756c9;color:white;padding:20px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;padding:23px;border-radius:12px;box-shadow:0 4px 15px #0001}
+.card h3{color:#0756c9}
+a{display:inline-block;background:#0756c9;color:white;padding:11px 16px;border-radius:7px;text-decoration:none}
+.logout{float:right;background:#d93636}
+</style>
+</head>
+<body>
+<header>
+<a class="logout" href="logout.php">Logout</a>
+<h2>📚 Imtiyaz Sir Notes — Admin</h2>
+<p>Welcome, <?= htmlspecialchars($_SESSION['admin_username']) ?></p>
+</header>
+<main>
+<h2>Website Management</h2>
+<div class="card"><h3>👤 Admin Profile</h3><p>Change username and password.</p><a href="profile.php">Manage Profile</a></div>
+  <div class="card"><h3>👥 Admin Accounts</h3><p>Create and manage administrators.</p><a href="admins.php">Manage Admins</a></div>
+  <div class="grid">
+<div class="card"><h3>⚙️ Website Settings</h3><p>Website name, heading, description and footer.</p><a href="settings.php">Manage Settings</a></div>
+<div class="card"><h3>🏠 Homepage Manager</h3><p>Manage homepage cards.</p><a href="homepage.php">Manage Homepage</a></div>
+<div class="card"><h3>📄 Pages Manager</h3><p>Manage About and Contact pages.</p><a href="pages.php">Manage Pages</a></div>
+<div class="card"><h3>📂 Categories</h3><p>Create and manage categories.</p><a href="categories.php">Manage Categories</a></div>
+<div class="card"><h3>📖 Subjects</h3><p>Create and manage subjects.</p><a href="subjects.php">Manage Subjects</a></div>
+<div class="card"><h3>📑 Chapters</h3><p>Create and manage chapters.</p><a href="chapters.php">Manage Chapters</a></div>
+<div class="card"><h3>📚 Notes & PDFs</h3><p>Upload, edit, publish and delete notes.</p><a href="posts.php">Manage Notes</a></div>
+<div class="card"><h3>🌐 Student Website</h3><p>Open student homepage.</p><a href="../index.php">View Website</a></div>
+</div>
+</main>
+<a href="backup.php" style="position:fixed;bottom:20px;right:15px;background:#0756c9;color:white;padding:13px 18px;border-radius:10px;text-decoration:none;z-index:9999;">Database Backup</a>
+</body>
+</html>
