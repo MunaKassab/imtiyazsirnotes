@@ -14,3 +14,6 @@ test-*.php
 test-*.js
 save-test.js
 storage/backups/
+
+/backups/
+*.old
