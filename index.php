@@ -210,5 +210,6 @@ themeToggle.addEventListener('click',function(){
 });
 </script>
 
+<script src="/button-sound.js" defer></script>
 </body>
 </html>

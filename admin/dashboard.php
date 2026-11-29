@@ -262,10 +262,10 @@ tr:last-child td{border:0}
    <p>Welcome back, <?=de($adminName)?>. Here's your website summary.</p>
   </div>
   <div class="top-actions">
-   <div class="profile-pill">
+   <a href="profile.php#owner-details" class="profile-pill" style="text-decoration:none;color:inherit;cursor:pointer">
     <div class="avatar">👤</div>
     <span class="profile-name"><?=de($adminName)?></span>
-   </div>
+   </a>
   </div>
  </div>
 
@@ -328,6 +328,7 @@ tr:last-child td{border:0}
    <h3>⚡ Quick Actions</h3>
    <div class="quick-grid">
     <a class="quick" href="posts.php"><span>📤</span>Upload Notes</a>
+    <a class="quick" href="posts.php"><span>🔗</span>Add PDF / Website Link</a>
     <a class="quick" href="categories.php"><span>📂</span>Categories</a>
     <a class="quick" href="subjects.php"><span>📚</span>Subjects</a>
     <a class="quick" href="chapters.php"><span>📖</span>Chapters</a>

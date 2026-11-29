@@ -1,7 +1,9 @@
 <?php
 require_once __DIR__ . '/backend/auth.php';
+require_once __DIR__ . '/backend/functions.php';
 require_once __DIR__ . '/backend/pdf-storage.php';
-require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/vendor/setasign/fpdf/fpdf.php';
+require_once __DIR__ . '/vendor/setasign/fpdi/src/autoload.php';
 
 use setasign\Fpdi\Fpdi;
 
@@ -50,15 +52,34 @@ try {
 
         $pdf->useTemplate($template);
 
-        // Watermark on every page
-        $pdf->SetFont('Arial', 'B', 22);
-        $pdf->SetTextColor(205, 205, 205);
-        $pdf->SetXY(0, $size['height'] / 2 - 8);
-        $pdf->Cell($size['width'], 16, 'IMTIYAZ SIR NOTES', 0, 0, 'C');
+        // Simple website-name watermark at the bottom of every PDF page
+        if (get_setting('pdf_watermark_enabled', '1') === '1') {
+            $siteName = trim((string)get_setting('pdf_watermark_text', 'Imtiyaz Sir Notes'));
+            if ($siteName === '') {
+                $siteName = 'Imtiyaz Sir Notes';
+            }
 
-        $pdf->SetFont('Arial', '', 10);
-        $pdf->SetXY(0, $size['height'] / 2 + 8);
-        $pdf->Cell($size['width'], 8, 'Educational Notes', 0, 0, 'C');
+            $fontSize = (int)get_setting('pdf_watermark_font_size', '12');
+            $fontSize = max(8, min(18, $fontSize));
+
+            $textColor = (string)get_setting('pdf_watermark_text_color', '#0756c9');
+            if (!preg_match('/^#[0-9a-fA-F]{6}$/', $textColor)) {
+                $textColor = '#0756c9';
+            }
+
+            $bottomMargin = (float)get_setting('pdf_watermark_bottom_margin', '5');
+            $bottomMargin = max(3, min(25, $bottomMargin));
+
+            $rgb = sscanf(substr($textColor, 1), '%02x%02x%02x');
+            $pdf->SetFont('Arial', 'B', $fontSize);
+            $pdf->SetTextColor($rgb[0], $rgb[1], $rgb[2]);
+
+            $textHeight = max(7, $fontSize * 0.45);
+            $pdf->SetXY(0, 0);
+            $textWidth = $pdf->GetStringWidth($siteName);
+            $textX = max(0, ($size['width'] - $textWidth) / 2);
+            $pdf->Text($textX, $size['height'] - $bottomMargin, $siteName);
+        }
     }
 
     $output = $pdf->Output('S');

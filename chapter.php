@@ -137,8 +137,7 @@ $secondary = get_setting('secondary_color', '#1689ed');
 
             <?php if (!empty($post['pdf_file'])): ?>
                 <a class="pdf-button"
-                   href="pdf-file.php?id=<?= (int)$post['id'] ?>&mode=preview"
-                   target="_blank">
+                   href="pdf-viewer.php?id=<?= (int)$post['id'] ?>">
                     📄 View PDF
                 </a>
                 <a class="pdf-button"
@@ -147,10 +146,17 @@ $secondary = get_setting('secondary_color', '#1689ed');
                 </a>
             <?php endif; ?>
 
+            <?php if (!empty($post['pdf_url'])): ?>
+                <a class="pdf-button" href="<?= e($post['pdf_url']) ?>" target="_blank" rel="noopener noreferrer">
+                    🔗 Open External Link
+                </a>
+            <?php endif; ?>
+
         </div>
     <?php endforeach; ?>
 
 </main>
+<script src="/button-sound.js" defer></script>
 </body>
 </html>
 

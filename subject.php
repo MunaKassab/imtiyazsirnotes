@@ -185,8 +185,7 @@ $secondary = get_setting('secondary_color', '#1689ed');
 
                 <?php if (!empty($post['pdf_file'])): ?>
                     <a class="btn"
-                       href="pdf-file.php?id=<?= (int)$post['id'] ?>&mode=preview"
-                       target="_blank">
+                       href="pdf-viewer.php?id=<?= (int)$post['id'] ?>">
                         View PDF
                     </a>
                     <a class="btn"
@@ -199,5 +198,6 @@ $secondary = get_setting('secondary_color', '#1689ed');
     <?php endif; ?>
 
 </main>
+<script src="/button-sound.js" defer></script>
 </body>
 </html>

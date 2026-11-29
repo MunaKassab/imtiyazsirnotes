@@ -17,3 +17,32 @@ storage/backups/
 
 /backups/
 *.old
+
+# Private configuration and credentials
+.env
+backend/database.php
+config/mongodb.js
+backend/private/
+*.log
+
+# Old backups and temporary site copies
+backup_before_*/
+site-temp/
+storage/backups/
+*.sql
+
+# Include study PDFs, ignore other generated uploads
+!uploads/
+uploads/*
+!uploads/pdf/
+uploads/pdf/*
+!uploads/pdf/*.pdf
+
+# Temporary tests and generated files
+vendor-upload.zip
+watermark-test*
+watermark-page-*.png
+pdf-viewer-before-search-fix.php
+pdf-viewer.php.bak*
+fix_notes_links.py
+ftp-files.txt

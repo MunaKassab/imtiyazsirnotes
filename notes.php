@@ -364,5 +364,6 @@ function filterSubjects(){
 search.addEventListener('input', filterSubjects);
 if(filter) filter.addEventListener('change', filterSubjects);
 </script>
+<script src="/button-sound.js" defer></script>
 </body>
 </html>

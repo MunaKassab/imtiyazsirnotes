@@ -38,5 +38,6 @@ h1,h2,h3 { color: var(--primary); }
 <?= nl2br(e($content)) ?>
 </article></main>
 <footer><?= e(get_setting('footer_text','All Rights Reserved.')) ?></footer>
+<script src="/button-sound.js" defer></script>
 </body>
 </html>

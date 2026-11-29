@@ -14,7 +14,10 @@ $fields = [
     'footer_text', 'contact_email', 'contact_phone',
     'contact_address', 'whatsapp_number',
     'facebook_url', 'instagram_url', 'youtube_url',
-    'primary_color', 'secondary_color'
+    'primary_color', 'secondary_color',
+    'pdf_watermark_enabled', 'pdf_watermark_text',
+    'pdf_watermark_font_size', 'pdf_watermark_text_color',
+    'pdf_watermark_bottom_margin'
 ];
 
 $success = '';
@@ -30,7 +33,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $values[$field] = trim($_POST[$field] ?? '');
         }
 
-        if ($values['site_name'] === '') {
+        $values['pdf_watermark_enabled'] =
+            isset($_POST['pdf_watermark_enabled']) ? '1' : '0';
+
+        if (
+            $values['pdf_watermark_text'] === '' || strlen($values['pdf_watermark_text']) > 100 ||
+            !ctype_digit($values['pdf_watermark_font_size']) ||
+            (int)$values['pdf_watermark_font_size'] < 8 ||
+            (int)$values['pdf_watermark_font_size'] > 18 ||
+            !preg_match('/^#[0-9a-fA-F]{6}$/', $values['pdf_watermark_text_color']) ||
+            !ctype_digit($values['pdf_watermark_bottom_margin']) ||
+            (int)$values['pdf_watermark_bottom_margin'] < 3 ||
+            (int)$values['pdf_watermark_bottom_margin'] > 25
+        ) {
+            $error = 'Invalid PDF watermark settings.';
+        } elseif ($values['site_name'] === '') {
             $error = 'Website name is required.';
         } elseif (
             !preg_match('/^#[0-9a-fA-F]{6}$/', $values['primary_color']) ||
@@ -123,6 +140,11 @@ $defaults = [
     'youtube_url' => '',
     'primary_color' => '#0756c9',
     'secondary_color' => '#1689ed',
+    'pdf_watermark_enabled' => '1',
+    'pdf_watermark_text' => 'Imtiyaz Sir Notes',
+    'pdf_watermark_font_size' => '12',
+    'pdf_watermark_text_color' => '#0756c9',
+    'pdf_watermark_bottom_margin' => '5',
     'site_logo' => '',
     'site_favicon' => ''
 ];
@@ -225,6 +247,28 @@ small{color:#68778d}
 
 <label>Secondary Color</label>
 <input type="color" name="secondary_color" value="<?= e($s['secondary_color']) ?>">
+
+<h3>PDF Watermark Settings</h3>
+<label>
+<input type="checkbox" name="pdf_watermark_enabled" value="1"
+style="width:auto" <?= $s['pdf_watermark_enabled'] === '1' ? 'checked' : '' ?>>
+Enable watermark on every PDF page
+</label>
+
+<label>Watermark Text</label>
+<input type="text" name="pdf_watermark_text" maxlength="100" value="<?= e($s['pdf_watermark_text']) ?>" required>
+
+<label>Watermark Font Size (8–18)</label>
+<input type="number" name="pdf_watermark_font_size" min="8" max="18"
+value="<?= e($s['pdf_watermark_font_size']) ?>" required>
+
+<label>Watermark Text Color</label>
+<input type="color" name="pdf_watermark_text_color"
+value="<?= e($s['pdf_watermark_text_color']) ?>">
+
+<label>Bottom Margin (3–25 mm)</label>
+<input type="number" name="pdf_watermark_bottom_margin" min="3" max="25"
+value="<?= e($s['pdf_watermark_bottom_margin']) ?>" required>
 
 <button type="submit">Save All Website Settings</button>
 </form>

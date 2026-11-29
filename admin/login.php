@@ -16,12 +16,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([$username]);
     $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($admin && password_verify($password, $admin['password'])) {
+    if ($admin && password_verify($password, $admin['password']) && ($admin['status'] ?? 'active') === 'active') {
         session_regenerate_id(true);
         $_SESSION['admin_id'] = $admin['id'];
         $_SESSION['admin_username'] = $admin['username'];
         header('Location: dashboard.php');
         exit;
+    } elseif ($admin && password_verify($password, $admin['password']) && ($admin['status'] ?? 'active') === 'suspended') {
+        $error = 'Your Admin account is suspended. Contact the Owner.';
     } else {
         $error = 'Incorrect username or password.';
     }
